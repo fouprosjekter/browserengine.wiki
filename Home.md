@@ -11,8 +11,8 @@ Har slitt litt tidligere med å skjønne web layout og alle disse display moduse
 Noe av utfordringen jeg har hatt er at jeg er vant til å gjøre desktop layouts (mere som flex layouts i HTML) mens HTML er ment for layout av hypertext i en lang flyt (ala nettaviser). Singlepage applications uten flex blir fort en del hacks å få til.
 
 ## Status
- - Delvis HTML og CSS parsere skrevet selv. Disse kan jeg gjenbruke i IDE for syntax highlighting og andre IDE triks.
- - Layout støtte for display: inline, block og inline-block.
+ - delvis HTML og CSS parsere skrevet selv. Disse kan jeg gjenbruke i IDE for syntax highlighting og andre IDE triks.
+ - layout støtte for display: inline, block og inline-block.
  - noe basis rendering
  - en del unit tester for layout.
  
