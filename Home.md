@@ -31,13 +31,13 @@ Designet er lagd for
  
 ## Forskjell fra Chrome
  
-Denne motoren har et noe mere lagdelt design enn hva jeg kunne lese ut av kildekoden til Chrome. Chrome har render() og lignende som metoder på objektet som representerer HTML elementet.
+Motoren jeg har påbegynt har et noe mere lagdelt design enn hva jeg kunne lese ut av kildekoden til Chrome. Chrome har render() og lignende som metoder på objektet som representerer HTML elementet.
 
 I designet av denne her motoren ses det mere på som en protokoll mellom HTML og grapfikkortet der en har en strikt lagdeling mellom parsing -> layout -> render queue (bufrede tegneoperasjoner) -> operativsystem / displayserver
 
 Chrome sitt design er mere objektorientert, det blir mere switch-case i min kode men gitt at Chrome elementene hadde tilsynelatende oppmot hundre metoder i hver HTML element klasse, så er jeg ikke sikker på om dette er et bedre design. Hvis HTML rendering egentlig er en slags protokoll med lagdeling mens man Chrome legger logikken for alle lagene inn i samme klasse så er det fort at man kaller på funksjonaliteteter fra feil kontekst, f.eks kaller en renderingfunksjon fra layout motoren eller oppdaterer layout fra rendringa. En strikt lagdeling forhindrer dette (så kan det vise seg at det er corner cases hvor slike hacks faktisk er nødvendige)
 
-Motoren er designet for å gjøre parsing, layout og rendering i ett og same pass etter som HTML-sida lastes ned. Dvs parseren kaller en listener, som i dette tilfelle er layout motoren, som kaller på render-køen for å legge til render-operasjoner (slik som tegne et rektangel eller et bilde). 
+Motoren jeg jobber med er designet for å gjøre parsing, layout og rendering i ett og same pass etter som HTML-sida lastes ned. Dvs parseren kaller en listener, som i dette tilfelle er layout motoren, som kaller på render-køen for å legge til render-operasjoner (slik som tegne et rektangel eller et bilde). 
 
 Et unntak fra denne lagdelingen er at man må kunne bytte rekkefølge på elementer i render-køen etter hvert som en gjør layout. Et eksempel er om et HTML element har en bakgrunnsfarge men en ikke vet høyden på element før en når end-taggen av element (summen av høyden til alle display:block elmenter i mellom). En kan da ikke rendre elementene i rekkefølgen de leses inn siden en vet høyden på bakgrunnselementet sist, men må altrså rendre bakgrunnen til sida først. Dette løses med et isolert hack ved å sette background-render operasjonen inn i render-køa på stedet der man fant start-taggen til elementet, dette gjøres i det man når end-taggen.
 
