@@ -60,7 +60,7 @@ Det kan være en mulig optimalisering å kjøre javascript som skal trigges ette
 
 Layout motoren er implementert som en listener, dvs den har push semantikk, ikke pull semantikk. Dette gjør at den kan eksekveres i parse-passet før hele sida er lastet ned. Koden blir da noe mere komplisert, den har en stack som den benytter for å summere dimensjonene og finne posisjonenen til elementene.
 
-Mye av logikken er separert ut i egne klasser for hver av kombinasjonene av display: taggen. F.eks InlineBlockWintinInline, InlineWithinInline, InlineBlockWithinBlock osv. Uten denne delingen ble det for vanskelig å tenke rundt layout og være sikker på at en har dekt alle tilfellene.
+Mye av logikken er separert ut i egne klasser for hver av kombinasjonene av display: taggen. F.eks InlineBlockWithinInline, InlineWithinInline, InlineBlockWithinBlock osv. Uten denne delingen ble det for vanskelig å tenke rundt layout og være sikker på at en har dekt alle tilfellene.
 
 ## Render queue
 
