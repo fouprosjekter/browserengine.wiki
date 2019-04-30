@@ -57,7 +57,7 @@ I begge tilfellene over vil selve nedlasting av fila fortsette uavhengig av om p
 
 ## Mulige Javascript optimaliseringer
 
-Det kan være en mulig optimalisering å kjøre javascript som skal trigges etter lasting av side allerede før hele HTMLen er lastet ned. Om Javascript koden forsøker å aksesserer elementer i HTML eller CSS DOMene som ikke finnes så vil kjøringen blokkes til sida er lastet ned (og en evt. ser at elementet mangler) eller at elementet blir parset av parseren som en del av inputen. Hvor hensiktsmessig dette er kan en kun finne ut ved å teste på eksisterende sider.
+Det kan være en mulig optimalisering å kjøre javascript som skal trigges etter lasting av side allerede før hele HTMLen er lastet ned. Om Javascript koden forsøker å aksessere elementer i HTML eller CSS DOMene som ikke finnes så vil kjøringen blokkes til sida er lastet ned (og en evt. ser at elementet mangler) eller at elementet blir parset av parseren som en del av inputen. Hvor hensiktsmessig dette er kan en kun finne ut ved å teste på eksisterende sider.
 
 ## Layout motor
 
